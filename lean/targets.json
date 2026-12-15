@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fc13f369b3604de44cedd673c3008b25b267490832db6992583414dca335d87e",
-      "source": {
-        "revision": "574e147bf2356d048a0126a2ec3aa3de89143c96",
-        "path": "README.md",
-        "sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd",
-        "authors": [
-          "Ctibor O. Zizka"
-        ],
-        "locator": "Prime power conjecture, line 9",
-        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author."
-      },
       "reading": {
         "en": {
           "statement": "For every prime $p\\ne5$, integer $a\\ge2$ and starting index $i\\ge1$, is $\\sum_{j=0}^{p^a-1} F_{i+j}^2$ never divisible by $p^a$?",
@@ -35,7 +23,43 @@
           "title": "斐波那契平方和整除条件排除的素数幂长度",
           "value": "猜想要求排除所有可能的起点，找到一个合格区间即可反驳。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The base two is included, and exponent two is permitted. Five and exponent one are excluded.",
+        "correspondence": {
+          "conclusion": "For every prime $p\\ne5$, integer $a\\ge2$ and starting index $i\\ge1$, is $\\sum_{j=0}^{p^a-1} F_{i+j}^2$ never divisible by $p^a$?",
+          "correspondence": "The proposition negates the existence of a qualifying block for each prescribed prime power.",
+          "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+          "reviewer": "site-review-CmFC4R1UvIf7b0a_Ix1QypdWLO2xLmYu4okrqLm5jKs",
+          "scope": "Prime power conjecture, line 9",
+          "source_statement": "Conjecture: Contains no prime powers p^n with n >= 2 and p != 5."
+        },
+        "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+        "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+        "evidence": {
+          "audit_sha256": "2ad0efb7e6a5aecdd3cdfbc03ff9ed64ddd0778716094fd5e1122d1d1e635e71",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ceb94d1e3fe607ac3260f3f262c98209f9b41de9d6a16f47b03f37da009591a"
+        },
+        "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+        "preparer": "site-publication-574e147bf2356d048a0126a2ec3aa3de89143c96",
+        "reviewer": "site-review-CmFC4R1UvIf7b0a_Ix1QypdWLO2xLmYu4okrqLm5jKs",
+        "source_sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd",
+        "target_digest": "fc13f369b3604de44cedd673c3008b25b267490832db6992583414dca335d87e"
+      },
+      "source": {
+        "authors": [
+          "Ctibor O. Zizka"
+        ],
+        "locator": "Prime power conjecture, line 9",
+        "path": "README.md",
+        "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+        "revision": "574e147bf2356d048a0126a2ec3aa3de89143c96",
+        "sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd"
+      },
+      "state": "ready",
+      "target_digest": "fc13f369b3604de44cedd673c3008b25b267490832db6992583414dca335d87e"
     }
   }
 }
