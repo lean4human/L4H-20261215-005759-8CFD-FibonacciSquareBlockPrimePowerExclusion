@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest instances are 4, 8, 9, 16 and 27, all absent from the data; 25 and 125 are members, which is why base five is excluded.",
+      "clause": "source-claim",
+      "conclusion": "Not hasBlock of p to the a: no block of that many consecutive Fibonacci numbers at a positive start has square sum divisible by p to the a.",
+      "definitions": "fibBlock i k is the sum of the squares of the k Fibonacci numbers starting at index i, and hasBlock k says k is positive and divides such a sum for some starting index at least one, which is the qualifying block of the entry. p to the a is the natural power with Nat.Prime p.",
+      "dependencies": "Nat.fib, Nat.Prime and finite sums from Mathlib. No known result implies it; the period result of line 7 makes each instance decidable.",
+      "hypotheses": "p prime, p different from 5 and a at least 2, exactly the restrictions n at least 2 and p not equal to 5 of the conjecture.",
+      "nonvacuity": "Infinitely many prime powers satisfy the hypotheses, and a single block for one of them would refute the target, so it is a genuine universal claim.",
+      "quantifiers": "Universal over primes p and exponents a, with the negated existential over starting indices inside hasBlock, matching contains no prime powers.",
+      "scope_and_credit": "The target covers the conjecture of line 9 only. Credit to Ctibor O. Zizka as the author of the entry, who poses it, is correct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ceb94d1e3fe607ac3260f3f262c98209f9b41de9d6a16f47b03f37da009591a",
+  "repository": "lean4human/L4H-20261215-005759-8CFD-FibonacciSquareBlockPrimePowerExclusion",
+  "reviewer_operation": "site-review-CmFC4R1UvIf7b0a_Ix1QypdWLO2xLmYu4okrqLm5jKs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line 9 has one clause: no prime power with exponent at least two and base other than five is a member. The Lean target negates hasBlock for all such prime powers.",
+  "source_digest": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd",
+  "target_id": "proposition"
+}

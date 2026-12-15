@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture: Contains no prime powers p^n with n >= 2 and p != 5.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p a : ℕ, Nat.Prime p → p ≠ 5 → 2 ≤ a → ¬ hasBlock (p^a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-574e147bf2356d048a0126a2ec3aa3de89143c96",
+  "reading": {
+    "en": {
+      "contribution": "The proposition negates the existence of a qualifying block for each prescribed prime power.",
+      "credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+      "motivation": "The conjecture asks for a uniform exclusion at every starting index. A single valid block would disprove it.",
+      "statement": "For every prime $p\\ne5$, integer $a\\ge2$ and starting index $i\\ge1$, is $\\sum_{j=0}^{p^a-1} F_{i+j}^2$ never divisible by $p^a$?",
+      "title": "Excluded prime power lengths for divisible Fibonacci square sums"
+    },
+    "zh": {
+      "contribution": "对每个指定的素数幂，命题否定合格区间的存在。",
+      "credit": "整数数列在线百科全书 A403235，二〇二六年十二月第十五版，条目作者为 Ctibor O. Zizka。",
+      "motivation": "猜想要求排除所有可能的起点，找到一个合格区间即可反驳。",
+      "statement": "对每个素数 $p\\ne5$、每个整数 $a\\ge2$ 和每个起点 $i\\ge1$，是否总有 $p^a\\nmid\\sum_{j=0}^{p^a-1}F_{i+j}^2$？",
+      "title": "斐波那契平方和整除条件排除的素数幂长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-005759-8CFD-FibonacciSquareBlockPrimePowerExclusion",
+  "review_scope": {
+    "boundary_cases": "The base two is included, and exponent two is permitted. Five and exponent one are excluded.",
+    "correspondence": {
+      "conclusion": "For every prime $p\\ne5$, integer $a\\ge2$ and starting index $i\\ge1$, is $\\sum_{j=0}^{p^a-1} F_{i+j}^2$ never divisible by $p^a$?",
+      "correspondence": "The proposition negates the existence of a qualifying block for each prescribed prime power.",
+      "definitions": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "hypotheses": "Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. A qualifying block has positive length $k$, starts at $i\\ge1$ and satisfies $k\\mid\\sum_{j=0}^{k-1}F_{i+j}^2$.",
+      "reviewer": "site-review-CmFC4R1UvIf7b0a_Ix1QypdWLO2xLmYu4okrqLm5jKs",
+      "scope": "Prime power conjecture, line 9",
+      "source_statement": "Conjecture: Contains no prime powers p^n with n >= 2 and p != 5."
+    },
+    "dependencies": "The Fibonacci recurrence, sums over finite ranges, natural divisibility and modular residues.",
+    "domains": "Natural Fibonacci indices and positive block lengths. Finite sums use offsets starting at zero.",
+    "nonvacuity": "The block starting at the first index with length two has two unit terms. Length four supplies a test of exclusion.",
+    "preparer": "site-publication-574e147bf2356d048a0126a2ec3aa3de89143c96",
+    "reviewer": "site-review-CmFC4R1UvIf7b0a_Ix1QypdWLO2xLmYu4okrqLm5jKs",
+    "source_sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd",
+    "target_digest": "fc13f369b3604de44cedd673c3008b25b267490832db6992583414dca335d87e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ctibor O. Zizka"
+    ],
+    "locator": "Prime power conjecture, line 9",
+    "path": "README.md",
+    "prior_credit": "OEIS A403235, revision fifteen, December 2026. The entry lists Ctibor O. Zizka as its author.",
+    "revision": "574e147bf2356d048a0126a2ec3aa3de89143c96",
+    "sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd"
+  },
+  "source_digest": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd",
+  "sources": {
+    "README.md": {
+      "sha256": "f52717b9b8b1e27ab4fa38d0545bd5fc8bdee4d4cf23fc10a1a20e28ef6834dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fibBlock (i k : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range k, Nat.fib (i + j) ^ 2\n\ndef hasBlock (k : ℕ) : Prop :=\n  1 ≤ k ∧ ∃ i : ℕ, 1 ≤ i ∧ k ∣ fibBlock i k\n\ndef wishpool_target_prop : Prop :=\n  ∀ p a : ℕ, Nat.Prime p → p ≠ 5 → 2 ≤ a → ¬ hasBlock (p^a)\n",
+    "state": "preparing",
+    "target_digest": "fc13f369b3604de44cedd673c3008b25b267490832db6992583414dca335d87e"
+  },
+  "target_id": "proposition"
+}
